@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "Se usar estes dados, cite-os assim."
+type: dataset
+title: "ClimateEU PT: indicadores climáticos para Portugal Continental, 1961–2100"
+version: "2026-12"
+authors:
+  - family-names: Rodrigues
+    given-names: Daniel
+    email: drodrigues704@gmail.com
+license: CC-BY-4.0
+url: "https://drodrigues704-coder.github.io/ClimateEU_PT_showcase/"
+repository: "https://github.com/drodrigues704-coder/ClimateEU_PT_showcase"
+abstract: >-
+  Climatologias de 30 anos de 8 indicadores climáticos para Portugal
+  Continental, por NUTS II, por blocos de 5 km e em mapas de isobandas.
+  Indicadores: precipitação total anual, temperatura média anual, amplitude
+  térmica, ET0 de Hargreaves, défice hídrico climático, graus-dia acima de
+  5 °C e de 18 °C, e dias sem geada. Período histórico 1961–1990 e cenários
+  SSP2-4.5 e SSP5-8.5 para 2011–2040, 2041–2070 e 2071–2100. Parte do
+  ClimateEU v5 (média de 8 modelos CMIP6, grelha de 1 km). Indicadores
+  verificados com o xclim 1.0.1. A licença CC BY 4.0 cobre só os dados
+  derivados; o código e a metodologia têm todos os direitos reservados (ver
+  LICENSE.md).
+keywords:
+  - clima
+  - projeções climáticas
+  - ClimateEU
+  - CMIP6
+  - Portugal
+  - NUTS II
+references:
+  - type: article
+    title: "ClimateEU, scale-free climate normals, historical time series, and future projections for Europe"
+    authors:
+      - family-names: Marchi
+        given-names: Maurizio
+      - name: "et al."
+    journal: "Scientific Data"
+    volume: 7
+    start: 428
+    year: 2020
+    doi: "10.1038/s41597-020-00763-0"
+  - type: article
+    title: "xclim: xarray-based climate data analytics"
+    authors:
+      - family-names: Bourgault
+        given-names: Pascal
+      - name: "et al."
+    journal: "Journal of Open Source Software"
+    volume: 8
+    issue: 85
+    start: 5415
+    year: 2023
+    doi: "10.21105/joss.05415"

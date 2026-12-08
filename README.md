@@ -30,8 +30,8 @@ de desenvolvimento ficam num repositório privado.
 
 ## Metodologia (resumo)
 
-- **Fonte**: [ClimateEU](https://sites.ualberta.ca/~ahamann/data/climateeu.html)
-  (Alberta Biodiversity / T. Hamann) — downscaling estatístico por rede
+- **Fonte**: [ClimateEU v5](https://sites.ualberta.ca/~ahamann/data/climateeu.html)
+  (T. Wang e A. Hamann; Marchi et al., 2020) — downscaling estatístico por rede
   neuronal sobre a média de um ensemble de 8 GCMs CMIP6, grelha regular
   Albers Equal Area a 1 km, com correção por lapse-rate de elevação já
   embutida no próprio downscaling
@@ -56,12 +56,33 @@ de desenvolvimento ficam num repositório privado.
 | Frontend (este repositório) | JavaScript vanilla · Leaflet · Chart.js |
 | Dados | GeoJSON (isobandas), JSON (séries temporais, catálogo) |
 
+## Validação
+
+Os indicadores foram verificados com o [xclim](https://github.com/Ouranosinc/xclim)
+1.0.1 (Bourgault et al., 2023), em 6000 pontos de 1 km e nos 7 cenários e
+períodos.
+
+- A amplitude térmica, a única conta própria da app, coincide com o xclim
+  (r = 1,0000, diferença de 0,01 °C).
+- O ET0 do ClimateEU fica 8 % abaixo do Hargreaves do xclim em todos os
+  cenários, com o mesmo padrão espacial (r ≥ 0,995).
+- O défice hídrico e os graus-dia acima de 5 °C diferem menos de 3,5 %.
+- Os graus-dia acima de 18 °C ficam entre os dois cálculos do xclim.
+- Os dias sem geada não são verificáveis sem séries diárias.
+
+O painel "Sobre" da app tem o detalhe e a bibliografia.
+
+## Citar e licença
+
+Para citar os dados, ver [`CITATION.cff`](CITATION.cff). Os dados derivados
+(pastas `api/` e `data/`) estão sob CC BY 4.0. O código e a metodologia têm
+todos os direitos reservados. Ver [`LICENSE.md`](LICENSE.md).
+
 ## Nota sobre este repositório
 
-Este é um instantâneo estático para demonstração — não corre o pipeline, não
-recalcula nada, e não inclui os dados brutos ClimateEU nem o código de
-processamento. Todos os direitos reservados; não é software de código
-aberto.
+Este é um instantâneo estático para demonstração. Não corre o pipeline, não
+recalcula nada e não inclui os dados brutos ClimateEU nem o código de
+processamento.
 
 ---
 

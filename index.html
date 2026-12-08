@@ -188,6 +188,13 @@
       inteiro, os valores desse indicador nas climatologias disponíveis
       (histórico e 3 períodos futuros) — não uma série anual contínua.
     </p>
+    <p id="info-author" class="note">
+      Autor: Daniel Rodrigues, engenheiro do ambiente e geoinformática.
+      Contacto por e-mail, <a href="mailto:drodrigues704@gmail.com">drodrigues704@gmail.com</a>,
+      ou no <a href="https://github.com/drodrigues704-coder/ClimateEU_PT_showcase" target="_blank" rel="noopener">GitHub do projeto</a>.
+      Dados ClimateEU v5 descarregados em maio de 2026. Indicadores calculados
+      em novembro de 2026.
+    </p>
 
     <h3>Como ler o mapa e o gráfico</h3>
     <p>
@@ -257,6 +264,13 @@
       <li><b>Dias sem geada</b> (dias/ano) — número de dias por ano com temperatura mínima acima de 0°C.</li>
     </ul>
     <p class="note">
+      O ET0, o défice hídrico, os graus-dia e os dias sem geada vêm já
+      calculados no ClimateEU. O software calcula-os a partir de normais
+      mensais, porque não tem dados diários. A app só converte o ET0 de mm
+      por ano para mm por dia. A amplitude térmica é calculada pela app, como
+      a média das quatro amplitudes sazonais.
+    </p>
+    <p class="note">
       Esta versão não inclui humidade relativa, vento nem radiação solar
       como indicadores, por não haver equivalente fiável na nova fonte de
       dados.
@@ -309,15 +323,43 @@
       não uma simulação atmosférica independente a essa escala.
     </p>
 
-    <h3>Origem dos dados</h3>
+    <h3>Validação</h3>
     <p>
-      Produto de downscaling estatístico <b>ClimateEU</b> (rede neuronal
-      treinada sobre 8 modelos globais CMIP6, com correção de relevo),
-      grelha nativa de 1 km, agregada aqui a blocos de 5 km. Cenários
-      SSP2-4.5 e SSP5-8.5; período histórico de referência 1961–1990 a
-      partir de uma normal climática interpolada no espaço, cuja fonte
-      exata não está identificada nos metadados.
+      Os indicadores foram verificados com o xclim 1.0.1, uma biblioteca
+      aberta de índices climáticos mantida pelo Ouranos. A comparação usou
+      6000 pontos de 1 km sorteados em Portugal Continental, nos 7 cenários
+      e períodos. O xclim trabalha com séries diárias. Como o ClimateEU só
+      dá médias sazonais, foi reconstruído um ciclo anual diário que
+      reproduz essas médias. Os valores são intervalos entre cenários.
     </p>
+    <ul>
+      <li>Amplitude térmica, calculada pela app. Coincide com o xclim, com r de 1,0000 e diferença de 0,01 °C.</li>
+      <li>ET0. O padrão espacial coincide, com r de 0,995. O valor do ClimateEU fica 8 % abaixo do método de Hargreaves do xclim, com a mesma diferença em todos os cenários. É uma diferença fixa de método.</li>
+      <li>Défice hídrico e graus-dia acima de 5 °C. Diferença inferior a 3,5 %, com r de 0,993 ou mais.</li>
+      <li>Graus-dia acima de 18 °C. O valor do ClimateEU fica entre os dois cálculos do xclim, sem e com ciclo diurno. A diferença vai de −25 % a +6 %, conforme o cálculo e o cenário, com r de 0,956 ou mais.</li>
+      <li>Dias sem geada. Não foi possível verificar. A geada acontece em noites frias isoladas, que um ciclo médio não tem. Esta verificação precisaria de séries diárias.</li>
+    </ul>
+    <p>
+      A verificação confirma as contas e a coerência com fórmulas de
+      referência. Não é uma comparação com medições de estações.
+    </p>
+
+    <h3>Fontes de dados</h3>
+    <ul>
+      <li><b>Clima histórico e projeções:</b> ClimateEU v5, de T. Wang e A. Hamann (Universidade de British Columbia e Universidade de Alberta), <a href="https://sites.ualberta.ca/~ahamann/data/climateeu.html" target="_blank" rel="noopener">sites.ualberta.ca/~ahamann/data/climateeu.html</a>. Grelhas de 1 km descarregadas em maio de 2026. Projeções CMIP6 como média de 8 modelos globais (ACC, CNRM, EC, GFDL, GISS, MIR, MPI e MRI). A página da fonte não indica uma licença. Os dados de origem não são redistribuídos aqui.</li>
+      <li><b>Regiões NUTS II:</b> versão de 2024, com as 7 regiões de Portugal Continental, a partir da Carta Administrativa Oficial de Portugal (CAOP) da Direção-Geral do Território.</li>
+      <li><b>Elevação:</b> ASTER GDEM (NASA e METI), reamostrado a 25 m para Portugal Continental. Usado só na correção da temperatura média.</li>
+      <li><b>Mapa de fundo:</b> os créditos aparecem no canto do mapa.</li>
+    </ul>
+
+    <h3>Bibliografia</h3>
+    <ul class="biblio">
+      <li><b>ClimateEU</b>: Marchi, M., Castellanos-Acuña, D., Hamann, A., Wang, T., Ray, D., Menzel, A. (2020). <i>ClimateEU, scale-free climate normals, historical time series, and future projections for Europe.</i> Scientific Data, 7, 428. DOI 10.1038/s41597-020-00763-0.</li>
+      <li><b>Conjunto de 8 modelos CMIP6</b>: Mahony, C.R., Wang, T., Hamann, A., Cannon, A.J. (2022). <i>A CMIP6 ensemble for downscaled monthly climate normals over North America.</i> International Journal of Climatology, 42, 5871–5891.</li>
+      <li><b>ET0</b>: Hargreaves, G.H., Samani, Z.A. (1985). <i>Reference Crop Evapotranspiration from Temperature.</i> Applied Engineering in Agriculture, 1(2), 96–99.</li>
+      <li><b>Correção de elevação</b>: Daly, C., Gibson, W.P., Taylor, G.H., Johnson, G.L., Pasteris, P. (2002). <i>A knowledge-based approach to the statistical mapping of climate.</i> Climate Research, 22, 99–113. Wang, T., Hamann, A., Spittlehouse, D., Carroll, C. (2016). <i>Locally downscaled and spatially customizable climate data for historical and future periods for North America.</i> PLoS ONE, 11(6), e0156720.</li>
+      <li><b>Verificação</b>: Bourgault, P., Huard, D., Smith, T.J., Logan, T. et al. (2023). <i>xclim: xarray-based climate data analytics.</i> Journal of Open Source Software, 8(85), 5415. DOI 10.21105/joss.05415.</li>
+    </ul>
   </div>
 </div>
 
