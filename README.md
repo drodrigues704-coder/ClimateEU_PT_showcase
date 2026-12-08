@@ -64,7 +64,7 @@ períodos.
 
 - A amplitude térmica, a única conta própria da app, coincide com o xclim
   (r = 1,0000, diferença de 0,01 °C).
-- O ET0 do ClimateEU fica 8 % abaixo do Hargreaves do xclim em todos os
+- O Hargreaves do xclim dá 8 % mais do que o ET0 do ClimateEU em todos os
   cenários, com o mesmo padrão espacial (r ≥ 0,995).
 - O défice hídrico e os graus-dia acima de 5 °C diferem menos de 3,5 %.
 - Os graus-dia acima de 18 °C ficam entre os dois cálculos do xclim.
