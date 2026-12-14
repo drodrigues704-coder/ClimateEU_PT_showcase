@@ -7,6 +7,10 @@
 window.APP = {
   API_BASE: "api",
 
+  // Botões CSV e PNG: à vista mas desativados, com o contacto do autor ao lado
+  // (#export-note). Pôr a true volta a ligar a exportação.
+  EXPORTS_ENABLED: false,
+
   // Espelha scripts/pipeline/p1_config.py -> INDICATORS (mesmas chaves,
   // mesmos rótulos/unidades) — se um mudar, mudar os dois. Fonte de dados:
   // ClimateEU (downscaling estatístico, 1 km nativo, agregado a blocos de

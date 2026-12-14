@@ -105,7 +105,7 @@
     }
     window.APP.COLOR_SCALES = catalog.color_scales;
     window.APP.NUTS2_REGIONS = catalog.nuts2;
-    document.getElementById("btn-csv").disabled = false;
+    window.APP.setExportEnabled("btn-csv", true);
 
     window.APP.populateControls(catalog.nuts2);
     window.APP.applySelection(urlState);

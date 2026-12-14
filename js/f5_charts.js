@@ -297,11 +297,20 @@
     if (output) output.toBlob((blob) => saveFile(blob, `climateeu_pt_${indicator}_${suffix}.png`), "image/png");
   }
 
-  document.getElementById("btn-csv").addEventListener("click", downloadNuts2Csv);
-  document.getElementById("btn-csv-cell").addEventListener("click", downloadCellCsv);
-  Object.keys(lastDrawn).forEach((slot) => {
-    document.getElementById(`btn-png-${slot}`).addEventListener("click", () => downloadChartPng(slot));
-  });
+  // Único sítio que ativa os botões de exportação: com EXPORTS_ENABLED a false
+  // ficam sempre desativados e sem ação associada.
+  window.APP.setExportEnabled = function setExportEnabled(id, enabled) {
+    document.getElementById(id).disabled = !(enabled && window.APP.EXPORTS_ENABLED);
+  };
+
+  document.getElementById("export-note").hidden = window.APP.EXPORTS_ENABLED;
+  if (window.APP.EXPORTS_ENABLED) {
+    document.getElementById("btn-csv").addEventListener("click", downloadNuts2Csv);
+    document.getElementById("btn-csv-cell").addEventListener("click", downloadCellCsv);
+    Object.keys(lastDrawn).forEach((slot) => {
+      document.getElementById(`btn-png-${slot}`).addEventListener("click", () => downloadChartPng(slot));
+    });
+  }
 
   function setChartError(slot, message) {
     const element = document.getElementById(`chart-error-${slot}`);
@@ -331,7 +340,7 @@
         drawChart(series, indicator, slot, placeName);
         setChartError(slot, null);
         lastDrawn[slot] = { indicator, placeName };
-        document.getElementById(`btn-png-${slot}`).disabled = false;
+        window.APP.setExportEnabled(`btn-png-${slot}`, true);
       } else {
         setChartError(slot, CHART_LIBRARY_MESSAGE);
         if (window.APP.showError) window.APP.showError(CHART_LIBRARY_MESSAGE);
@@ -345,7 +354,7 @@
         // Sem o gráfico anterior à vista, com um título ou coordenadas que já não são dele.
         if (chartInstances[slot]) chartInstances[slot].destroy();
         chartInstances[slot] = null;
-        document.getElementById(`btn-png-${slot}`).disabled = true;
+        window.APP.setExportEnabled(`btn-png-${slot}`, false);
       }
       return null;
     } finally {
@@ -368,12 +377,12 @@
     // As coordenadas já são as do ponto novo: exportar agora juntava-as aos valores
     // do ponto anterior.
     cellExport = null;
-    document.getElementById("btn-csv-cell").disabled = true;
-    document.getElementById("btn-png-cell").disabled = true;
+    window.APP.setExportEnabled("btn-csv-cell", false);
+    window.APP.setExportEnabled("btn-png-cell", false);
     const series = await fetchAndDraw(`/cells/${cellId}`, indicator, "cell", "ponto escolhido");
     if (series) {
       cellExport = { series, indicator, cellId };
-      document.getElementById("btn-csv-cell").disabled = false;
+      window.APP.setExportEnabled("btn-csv-cell", true);
     }
     return series;
   };
@@ -384,8 +393,8 @@
     chartInstances.cell = null;
     cellExport = null;
     lastDrawn.cell = null;
-    document.getElementById("btn-csv-cell").disabled = true;
-    document.getElementById("btn-png-cell").disabled = true;
+    window.APP.setExportEnabled("btn-csv-cell", false);
+    window.APP.setExportEnabled("btn-png-cell", false);
     setChartError("cell", null);
     document.getElementById("chart-title-cell").textContent = "Ponto escolhido no mapa";
     document.getElementById("cell-chart-placeholder").hidden = false;

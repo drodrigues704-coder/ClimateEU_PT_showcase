@@ -116,9 +116,10 @@
       </div>
       <p class="note chart-note">Cada grupo é uma climatologia, ou seja, uma média de 30 anos. O "Histórico" é comum aos 2 cenários. Os períodos seguintes mostram a diferença entre SSP2-4.5 e SSP5-8.5. A barra com contorno é a que está no mapa.</p>
       <div class="chart-actions">
-        <button id="btn-csv" class="btn-export" type="button" disabled>CSV (regiões NUTS II)</button>
-        <button id="btn-png-region" class="btn-export" type="button" disabled>Gráfico PNG</button>
+        <button id="btn-csv" class="btn-export" type="button" aria-describedby="export-note" disabled>CSV (regiões NUTS II)</button>
+        <button id="btn-png-region" class="btn-export" type="button" aria-describedby="export-note" disabled>Gráfico PNG</button>
       </div>
+      <p id="export-note" class="note">Para pedir os dados ou os gráficos, escreva para <a href="mailto:drodrigues704@gmail.com">drodrigues704@gmail.com</a>.</p>
     </section>
 
     <section id="chart-panel-cell" class="panel chart-panel">
@@ -128,8 +129,8 @@
       <div id="cell-chart-body" hidden>
         <div class="cell-toolbar">
           <span id="cell-location" class="note"></span>
-          <button id="btn-csv-cell" class="btn-export" type="button" disabled aria-label="Descarregar CSV deste ponto">CSV</button>
-          <button id="btn-png-cell" class="btn-export" type="button" disabled aria-label="Descarregar o gráfico deste ponto em PNG">PNG</button>
+          <button id="btn-csv-cell" class="btn-export" type="button" aria-describedby="export-note" disabled aria-label="Descarregar CSV deste ponto">CSV</button>
+          <button id="btn-png-cell" class="btn-export" type="button" aria-describedby="export-note" disabled aria-label="Descarregar o gráfico deste ponto em PNG">PNG</button>
           <button id="btn-cell-clear" type="button">Limpar ponto</button>
         </div>
         <div class="chart-wrap">
@@ -377,14 +378,14 @@
      Cache-Control: no-store para todo o frontend estático; o
      export_showcase.py substitui "?v=1" por um hash do conteúdo atual
      dos .js de cada vez que exporta. -->
-<script src="js/f1_config.js?v=6d100a7c14"></script>
-<script src="js/f2_map.js?v=6d100a7c14"></script>
-<script src="js/f3_controls.js?v=6d100a7c14"></script>
-<script src="js/f4_raster.js?v=6d100a7c14"></script>
-<script src="js/f5_charts.js?v=6d100a7c14"></script>
-<script src="js/f6_ui.js?v=6d100a7c14"></script>
-<script src="js/f7_main.js?v=6d100a7c14"></script>
-<script src="js/f8_compare.js?v=6d100a7c14"></script>
+<script src="js/f1_config.js?v=e0de5fb093"></script>
+<script src="js/f2_map.js?v=e0de5fb093"></script>
+<script src="js/f3_controls.js?v=e0de5fb093"></script>
+<script src="js/f4_raster.js?v=e0de5fb093"></script>
+<script src="js/f5_charts.js?v=e0de5fb093"></script>
+<script src="js/f6_ui.js?v=e0de5fb093"></script>
+<script src="js/f7_main.js?v=e0de5fb093"></script>
+<script src="js/f8_compare.js?v=e0de5fb093"></script>
 
 </body>
 </html>
