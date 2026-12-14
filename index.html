@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#12222f">
 <meta name="description" content="Atlas de indicadores climáticos para Portugal Continental, 1961–2100, a partir do downscaling estatístico ClimateEU.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2312222f'/%3E%3Cpath d='M3 12l3-7 3 4 2-2 2 5z' fill='%233fa7c9'/%3E%3C/svg%3E">
-<title>ClimateEU PT — Indicadores Climáticos</title>
+<title>ClimateEU PT: indicadores climáticos</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,8 +19,8 @@
 <a class="skip-link" href="#sidebar">Saltar para os controlos</a>
 
 <header id="app-header">
-  <h1>ClimateEU PT — Indicadores Climáticos</h1>
-  <span id="app-subtitle">Portugal Continental — histórico e projeções SSP2-4.5/SSP5-8.5 (ClimateEU, downscaling estatístico)</span>
+  <h1>ClimateEU PT: indicadores climáticos</h1>
+  <span id="app-subtitle">Portugal Continental, histórico e projeções SSP2-4.5/SSP5-8.5 (ClimateEU, downscaling estatístico)</span>
   <select id="ctl-basemap" aria-label="Mapa de fundo" title="Mapa de fundo"></select>
   <button id="btn-info" type="button" title="Sobre a app e os indicadores">Sobre</button>
 </header>
@@ -114,7 +114,7 @@
       <div class="chart-wrap">
         <canvas id="chart-series" role="img" aria-label="Gráfico da região selecionada"></canvas>
       </div>
-      <p class="note chart-note">Cada grupo é uma climatologia de 30 anos, não um ano — não uma série contínua. "Histórico" é comum aos 2 cenários; os períodos seguintes mostram como SSP2-4.5 e SSP5-8.5 divergem. A barra com contorno é a que o mapa está a mostrar.</p>
+      <p class="note chart-note">Cada grupo é uma climatologia, ou seja, uma média de 30 anos. O "Histórico" é comum aos 2 cenários. Os períodos seguintes mostram a diferença entre SSP2-4.5 e SSP5-8.5. A barra com contorno é a que está no mapa.</p>
       <div class="chart-actions">
         <button id="btn-csv" class="btn-export" type="button" disabled>CSV (regiões NUTS II)</button>
         <button id="btn-png-region" class="btn-export" type="button" disabled>Gráfico PNG</button>
@@ -124,7 +124,7 @@
     <section id="chart-panel-cell" class="panel chart-panel">
       <h2 id="chart-title-cell">Ponto escolhido no mapa</h2>
       <p id="chart-error-cell" class="chart-error" hidden></p>
-      <p id="cell-chart-placeholder" class="note chart-placeholder">Clica num ponto do mapa para veres aqui os dados desse local, à resolução da grelha ClimateEU (blocos de 5 km).</p>
+      <p id="cell-chart-placeholder" class="note chart-placeholder">Clique num ponto do mapa para ver aqui os dados desse local, em blocos de 5 km.</p>
       <div id="cell-chart-body" hidden>
         <div class="cell-toolbar">
           <span id="cell-location" class="note"></span>
@@ -137,7 +137,7 @@
         </div>
         <details class="warning">
           <summary>Valor de um bloco de 5 km, não uma medição</summary>
-          Está a ver o valor de um bloco de 5 km da grelha ClimateEU (1 km nativo, agregado). Não é uma medição física a esta escala — é o resultado de um modelo estatístico sobre GCMs a 100-250 km, distribuído pelo território por relevo. Ver "Sobre" para detalhes.
+          Este valor é a média de um bloco de 5 km da grelha ClimateEU, que tem 1 km de origem. Vem de um modelo estatístico sobre GCMs a 100-250 km, distribuído pelo território por relevo. Não foi medido no local. Mais detalhes em "Sobre".
         </details>
       </div>
     </section>
@@ -182,11 +182,11 @@
     <h2 id="info-modal-title">Sobre esta app</h2>
     <p>
       Indicadores climáticos para <b>Portugal Continental</b>, a partir do
-      produto de downscaling estatístico <b>ClimateEU</b>. Mostra, num
-      mapa, a climatologia de 8 indicadores para o passado recente e para
-      duas trajetórias de emissões futuras, e, por NUTS II ou para o país
-      inteiro, os valores desse indicador nas climatologias disponíveis
-      (histórico e 3 períodos futuros) — não uma série anual contínua.
+      produto de downscaling estatístico <b>ClimateEU</b>. O mapa mostra 8
+      indicadores para o passado recente e para duas trajetórias de emissões
+      futuras. O gráfico mostra o indicador escolhido em cada climatologia,
+      por NUTS II ou para o país inteiro. Há um período histórico e 3
+      períodos futuros.
     </p>
     <p id="info-author" class="note">
       Autor: Daniel Rodrigues, engenheiro do ambiente e geoinformática.
@@ -198,70 +198,75 @@
 
     <h3>Como ler o mapa e o gráfico</h3>
     <p>
-      O mapa mostra a média espacial do indicador escolhido, para o
-      cenário e período escolhidos, como áreas coloridas (isobandas) —
-      não pontos de estações nem pixels individuais da grelha. Ao escolher
-      uma região NUTS II, o mapa mostra só essa região e fica preso a ela. A legenda
-      junto ao seletor de indicador mostra as classes em uso, iguais em
-      todos os cenários. Em "Região" pode escolher ver o
-      gráfico do indicador para <b>Portugal Continental</b> ou
-      para <b>uma região NUTS II</b>, escolhida no seletor da barra
-      lateral, não por clique no mapa. O endereço da página guarda a vista
-      atual, para a poder partilhar. Em "Comparar" pode ver outro cenário ao
-      lado, com as mesmas classes de cor; esse mapa segue o principal. O gráfico mostra barras agrupadas por período, não
-      uma linha — são climatologias discretas de 30 anos, não uma série
-      anual contínua.
+      O mapa mostra o indicador em áreas coloridas (isobandas), para o
+      cenário e o período escolhidos. As classes de cor são iguais em todos
+      os cenários. A legenda está junto ao seletor de indicador.
+    </p>
+    <p>
+      Em "Região" pode escolher <b>Portugal Continental</b> ou <b>uma região
+      NUTS II</b>. A escolha faz-se na lista, não no mapa. O mapa passa a
+      mostrar só essa região e fica preso a ela.
+    </p>
+    <p>
+      Em "Comparar" pode ver outro cenário ao lado, com as mesmas classes de
+      cor. Esse mapa segue o principal.
+    </p>
+    <p>
+      O gráfico tem barras agrupadas por período. Cada barra é uma
+      climatologia de 30 anos. Não há valores ano a ano.
+    </p>
+    <p>
+      O endereço da página guarda a vista atual, para a poder partilhar.
     </p>
 
-    <h3>Nota de metodologia: de onde vêm os dados futuros</h3>
+    <h3>De onde vêm os dados futuros</h3>
     <p>
-      Os dados climáticos futuros neste mapa deixaram de vir de
-      simulações físicas regionais (RCMs), como acontecia na versão
-      anterior desta aplicação. Vêm agora de um produto de downscaling
-      estatístico: uma rede neuronal treinada para relacionar padrões
-      climáticos locais com um conjunto de 8 modelos globais (GCMs) da
-      geração CMIP6, combinada com correções baseadas no relevo (altitude
-      e taxas de arrefecimento com a altitude). Não há uma simulação
-      física do clima a decorrer à escala de 1 km — a física do sistema
-      climático é resolvida pelos GCMs originais, a uma resolução muito
-      mais grosseira (tipicamente 100–250 km); o que a rede neuronal faz
-      é distribuir esse sinal de forma estatisticamente plausível pelo
-      território, não recalculá-lo fisicamente a alta resolução. Os
-      cenários futuros correspondem a SSP2-4.5 e SSP5-8.5 (CMIP6),
-      sucessores conceptuais dos RCP4.5/RCP8.5 usados anteriormente, mas
-      não diretamente equivalentes — trajetórias de forçante radiativa e
-      famílias de modelos diferentes. O período histórico de referência
-      (1961–1990) não é uma simulação do clima passado, mas sim uma
-      normal climática interpolada no espaço. Os metadados dos ficheiros
-      não identificam a fonte exata (a documentação do ClimateEU refere
-      CRU-TS ou ERA5-Land, conforme a versão). A comparação
-      histórico→futuro mistura, por isso, duas naturezas de dados
-      diferentes.
+      As projeções vêm de um produto de downscaling estatístico. As grelhas
+      climáticas foram construídas com uma rede neuronal profunda. As
+      projeções são a média de 8 modelos globais (GCMs) da geração CMIP6. O
+      resultado é corrigido com a altitude e a taxa de arrefecimento com a
+      altitude.
+    </p>
+    <p>
+      Não há uma simulação física do clima a 1 km. Essa física é resolvida
+      nos GCMs originais, a uma resolução muito mais grosseira (tipicamente
+      100–250 km). O downscaling distribui esse sinal pelo território de
+      forma estatisticamente plausível.
+    </p>
+    <p>
+      A versão anterior da app usava simulações regionais (RCMs) com os
+      cenários RCP4.5/RCP8.5. Os atuais SSP2-4.5 e SSP5-8.5 (CMIP6) são os
+      seus sucessores, mas não são diretamente equivalentes. Mudam as
+      trajetórias de forçante radiativa e as famílias de modelos.
+    </p>
+    <p>
+      O período histórico (1961–1990) é uma normal climática interpolada no
+      espaço. Os metadados dos ficheiros não identificam a fonte exata. A
+      documentação do ClimateEU refere CRU-TS ou ERA5-Land, conforme a
+      versão. Por isso, o histórico e o futuro são dados de natureza
+      diferente.
     </p>
 
     <h3>Um aviso sobre a resolução aparente</h3>
     <p>
-      Esta grelha tem 1 km de resolução espacial, mas isso não significa
-      1 km de detalhe climático simulado de forma independente. É o
-      resultado de um modelo estatístico (rede neuronal + relevo)
-      aplicado sobre modelos climáticos globais com resolução nativa de
-      100–250 km — a variação célula-a-célula reflete sobretudo o relevo
-      local (altitude, exposição), não processos atmosféricos resolvidos
-      a essa escala. Zonas de relevo complexo (serras, vales encaixados)
-      podem mostrar padrões espaciais mais suaves na realidade do que a
-      aparência visual de detalhe a 1 km sugere.
+      A grelha tem 1 km de resolução, mas o detalhe climático é menor. As
+      projeções partem de modelos globais com resolução nativa de
+      100–250 km, levados a 1 km por um método estatístico que usa o relevo.
+      As diferenças entre células refletem sobretudo a altitude e a
+      exposição. Nas serras e nos vales encaixados, o padrão real pode ser
+      mais suave do que o mapa sugere.
     </p>
 
     <h3>Os 8 indicadores</h3>
     <ul>
-      <li><b>Precipitação total anual</b> (mm/ano) — soma da precipitação diária ao longo do ano.</li>
-      <li><b>Temperatura média anual</b> (°C) — média da temperatura do ar à superfície.</li>
-      <li><b>Amplitude térmica média</b> (°C) — diferença média entre a temperatura máxima e a mínima diárias, um indicador da variabilidade térmica do dia.</li>
-      <li><b>ET0 — evapotranspiração de referência</b> (mm/dia), pelo método de Hargreaves — a água que uma cultura de referência perderia por evaporação e transpiração, estimada só a partir da temperatura.</li>
-      <li><b>Défice hídrico climático</b> (mm/ano) — desequilíbrio entre a água disponível (precipitação) e a procura evaporativa (ET0) ao longo do ano.</li>
-      <li><b>Graus-dia acima de 5°C</b> (°C·dia/ano) — soma anual do excesso de temperatura média diária acima de 5°C, um indicador da estação de crescimento vegetativo.</li>
-      <li><b>Graus-dia acima de 18°C</b> (°C·dia/ano) — soma anual do excesso de temperatura média diária acima de 18°C, associado à procura de arrefecimento.</li>
-      <li><b>Dias sem geada</b> (dias/ano) — número de dias por ano com temperatura mínima acima de 0°C.</li>
+      <li><b>Precipitação total anual</b> (mm/ano). Soma da precipitação ao longo do ano.</li>
+      <li><b>Temperatura média anual</b> (°C). Média da temperatura do ar à superfície.</li>
+      <li><b>Amplitude térmica média</b> (°C). Diferença média entre a temperatura máxima e a mínima do dia.</li>
+      <li><b>ET0, evapotranspiração de referência</b> (mm/dia). Água que uma cultura de referência perderia por evaporação e transpiração. É estimada pelo método de Hargreaves, só a partir da temperatura.</li>
+      <li><b>Défice hídrico climático</b> (mm/ano). Água em falta ao longo do ano. É a parte da procura evaporativa (ET0) que a precipitação não cobre.</li>
+      <li><b>Graus-dia acima de 5°C</b> (°C·dia/ano). Soma anual dos graus em que a temperatura média diária passa os 5°C. Indica a estação de crescimento vegetativo.</li>
+      <li><b>Graus-dia acima de 18°C</b> (°C·dia/ano). Soma anual dos graus em que a temperatura média diária passa os 18°C. Indica a procura de arrefecimento.</li>
+      <li><b>Dias sem geada</b> (dias/ano). Número de dias por ano com temperatura mínima acima de 0°C.</li>
     </ul>
     <p class="note">
       O ET0, o défice hídrico, os graus-dia e os dias sem geada vêm já
@@ -271,61 +276,60 @@
       a média das quatro amplitudes sazonais.
     </p>
     <p class="note">
-      Esta versão não inclui humidade relativa, vento nem radiação solar
-      como indicadores, por não haver equivalente fiável na nova fonte de
-      dados.
+      A app não tem humidade relativa, vento nem radiação solar, porque o
+      ClimateEU não traz um equivalente fiável.
     </p>
 
     <h3>Os cenários e períodos</h3>
     <p>
-      <b>Histórico</b> (1961–1990) representa o clima passado recente,
-      a partir de uma normal climática interpolada, para servir de
-      referência.
-      <b>SSP2-4.5</b> e <b>SSP5-8.5</b> são duas trajetórias possíveis de
-      emissões e concentração de gases com efeito de estufa até 2100 —
-      SSP2-4.5 assume uma trajetória de desenvolvimento intermédia;
-      SSP5-8.5 assume um crescimento das emissões sem travão adicional (o
-      cenário mais quente dos dois). Nenhum dos dois é uma previsão — são
-      hipóteses de trabalho usadas em toda a literatura climática para
-      explorar um leque de futuros possíveis. Cada cenário futuro tem 3
-      períodos, cada um uma média de longo prazo sobre uma janela de 30
-      anos, não um único ano: <b>início do século</b> (2011–2040),
-      <b>meados do século</b> (2041–2070) e <b>fim do século</b>
-      (2071–2100).
+      O <b>histórico</b> (1961–1990) é o clima passado recente e serve de
+      referência. É uma normal climática interpolada.
+    </p>
+    <p>
+      <b>SSP2-4.5</b> e <b>SSP5-8.5</b> são duas trajetórias possíveis até
+      2100. Descrevem emissões e concentração de gases com efeito de estufa.
+      O SSP2-4.5 assume um desenvolvimento intermédio. O SSP5-8.5 assume
+      emissões a crescer sem travão adicional e é o mais quente dos dois.
+      São hipóteses de trabalho, não previsões.
+    </p>
+    <p>
+      Cada cenário futuro tem 3 períodos de 30 anos. São o <b>início do
+      século</b> (2011–2040), os <b>meados do século</b> (2041–2070) e o
+      <b>fim do século</b> (2071–2100).
     </p>
 
     <h3>A correção de elevação (DEM) em temperatura</h3>
     <p>
-      Para a <b>temperatura média anual</b>,
-      a app aplica uma correção local de temperatura usando um modelo de
-      elevação do terreno (DEM) de 25 m de Portugal e uma taxa de
-      arrefecimento ambiental padrão de -6.5°C/km, para captar melhor o
-      efeito da altitude em zonas de relevo acentuado (ex. Serra da
-      Estrela) que a grelha de 1 km por si só suaviza. É uma correção
-      cartográfica local — uma técnica estabelecida na literatura de
-      downscaling topoclimático — não uma resimulação física, e não deve
-      ser lida como "mais precisa" em termos absolutos. Não se aplica à
-      <b>amplitude térmica</b>, porque a mesma correção em Tmax e Tmin se
-      cancela na diferença, nem aos restantes indicadores (precipitação,
-      ET0, défice hídrico, graus-dia, dias sem geada), por não fazer
-      sentido dimensionalmente para esses campos.
+      A <b>temperatura média anual</b> leva uma correção local de altitude. A
+      app usa um modelo de elevação do terreno (DEM) de 25 m de Portugal e
+      uma taxa de arrefecimento padrão de -6.5°C/km. Serve para captar o
+      efeito da altitude em relevo acentuado, como na Serra da Estrela, que a
+      grelha de 1 km suaviza.
+    </p>
+    <p>
+      É uma correção cartográfica usada em downscaling topoclimático, sem
+      resimulação física. Não garante um valor mais preciso em termos
+      absolutos.
+    </p>
+    <p>
+      A <b>amplitude térmica</b> fica de fora, porque a mesma correção em
+      Tmax e Tmin se cancela na diferença. Os restantes indicadores
+      (precipitação, ET0, défice hídrico, graus-dia, dias sem geada) não são
+      temperaturas, por isso não faz sentido somar-lhes graus.
     </p>
 
     <h3>Clicar num bloco da grelha</h3>
     <p>
-      Está a ver o valor de um bloco de 5 km da grelha ClimateEU (1 km
-      nativo, agregado) — não a média da região NUTS II. Não é uma
-      medição física a esta escala: é o resultado de um modelo
-      estatístico aplicado sobre modelos climáticos globais com
-      resolução nativa de 100–250 km, distribuído pelo território
-      sobretudo com base no relevo local. Em zonas de relevo mais
-      acentuado, o valor do bloco reflete essa distribuição estatística,
-      não uma simulação atmosférica independente a essa escala.
+      Ao clicar no mapa, vê o valor de um bloco de 5 km. É a média das células
+      de 1 km do ClimateEU nesse bloco, não a média da região NUTS II. Vem de
+      um modelo estatístico aplicado a modelos globais com resolução nativa
+      de 100–250 km, distribuído sobretudo pelo relevo. Não é uma medição no
+      local.
     </p>
 
     <h3>Validação</h3>
     <p>
-      Os indicadores foram verificados com o xclim 1.0.1, uma biblioteca
+      Os indicadores foram comparados com o xclim 1.0.1, uma biblioteca
       aberta de índices climáticos mantida pelo Ouranos. A comparação usou
       6000 pontos de 1 km sorteados em Portugal Continental, nos 7 cenários
       e períodos. O xclim trabalha com séries diárias. Como o ClimateEU só
@@ -348,7 +352,7 @@
     <ul>
       <li><b>Clima histórico e projeções:</b> ClimateEU v5, de T. Wang e A. Hamann (Universidade de British Columbia e Universidade de Alberta), <a href="https://sites.ualberta.ca/~ahamann/data/climateeu.html" target="_blank" rel="noopener">sites.ualberta.ca/~ahamann/data/climateeu.html</a>. Grelhas de 1 km descarregadas em maio de 2026. Projeções CMIP6 como média de 8 modelos globais (ACC, CNRM, EC, GFDL, GISS, MIR, MPI e MRI). A página da fonte não indica uma licença. Os dados de origem não são redistribuídos aqui.</li>
       <li><b>Regiões NUTS II:</b> versão de 2024, com as 7 regiões de Portugal Continental, a partir da Carta Administrativa Oficial de Portugal (CAOP) da Direção-Geral do Território.</li>
-      <li><b>Elevação:</b> ASTER GDEM (NASA e METI), reamostrado a 25 m para Portugal Continental. Usado só na correção da temperatura média.</li>
+      <li><b>Elevação:</b> ASTER GDEM (NASA e METI), em grelha de 25 m para Portugal Continental. Usado só na correção da temperatura média.</li>
       <li><b>Mapa de fundo:</b> os créditos aparecem no canto do mapa.</li>
     </ul>
 
@@ -373,14 +377,14 @@
      Cache-Control: no-store para todo o frontend estático; o
      export_showcase.py substitui "?v=1" por um hash do conteúdo atual
      dos .js de cada vez que exporta. -->
-<script src="js/f1_config.js?v=4f4f1460c5"></script>
-<script src="js/f2_map.js?v=4f4f1460c5"></script>
-<script src="js/f3_controls.js?v=4f4f1460c5"></script>
-<script src="js/f4_raster.js?v=4f4f1460c5"></script>
-<script src="js/f5_charts.js?v=4f4f1460c5"></script>
-<script src="js/f6_ui.js?v=4f4f1460c5"></script>
-<script src="js/f7_main.js?v=4f4f1460c5"></script>
-<script src="js/f8_compare.js?v=4f4f1460c5"></script>
+<script src="js/f1_config.js?v=6d100a7c14"></script>
+<script src="js/f2_map.js?v=6d100a7c14"></script>
+<script src="js/f3_controls.js?v=6d100a7c14"></script>
+<script src="js/f4_raster.js?v=6d100a7c14"></script>
+<script src="js/f5_charts.js?v=6d100a7c14"></script>
+<script src="js/f6_ui.js?v=6d100a7c14"></script>
+<script src="js/f7_main.js?v=6d100a7c14"></script>
+<script src="js/f8_compare.js?v=6d100a7c14"></script>
 
 </body>
 </html>

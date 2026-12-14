@@ -29,7 +29,7 @@
   const CANVAS_IDS = { region: "chart-series", cell: "chart-series-cell" };
   const chartInstances = { region: null, cell: null };
   const latestRequest = { region: 0, cell: 0 };
-  const CHART_LIBRARY_MESSAGE = "Não foi possível carregar a biblioteca dos gráficos. Verifica a ligação e recarrega a página. O mapa continua a funcionar.";
+  const CHART_LIBRARY_MESSAGE = "Não foi possível carregar a biblioteca dos gráficos. Verifique a ligação e recarregue a página. O mapa continua a funcionar.";
   const numberFormat = new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 2 });
 
   const PERIOD_ORDER = ["historico", "inicio", "meados", "fim"];
@@ -103,7 +103,7 @@
 
     if (chartInstances[slot]) chartInstances[slot].destroy();
     const { label: indicatorLabel } = window.APP.INDICATORS[indicator];
-    document.getElementById(`chart-title-${slot}`).textContent = `${indicatorLabel} — ${placeName}`;
+    document.getElementById(`chart-title-${slot}`).textContent = `${indicatorLabel}, ${placeName}`;
     const canvas = document.getElementById(CANVAS_IDS[slot]);
     canvas.setAttribute("aria-label", `${indicatorLabel}, ${placeName}. ${describeSeries(datasets, labels, unit)}`);
     const ctx = canvas.getContext("2d");
@@ -208,7 +208,7 @@
       saveCsv([header, ...rows], `climateeu_pt_${indicator}_nuts2.csv`);
     } catch (err) {
       console.error(err);
-      window.APP.showError("Não foi possível preparar o CSV. Recarrega a página para tentar outra vez.");
+      window.APP.showError("Não foi possível preparar o CSV. Recarregue a página para tentar outra vez.");
     }
   }
 
@@ -288,7 +288,7 @@
       output = composeChartPng(chart, slot);
     } catch (err) {
       console.error(err);
-      window.APP.showError("Não foi possível preparar a imagem do gráfico. Recarrega a página para tentar outra vez.");
+      window.APP.showError("Não foi possível preparar a imagem do gráfico. Recarregue a página para tentar outra vez.");
     } finally {
       chart.options.devicePixelRatio = undefined; // volta a seguir o ecrã
       chart.resize();
@@ -341,7 +341,7 @@
       console.error(err);
       // Fica no painel: a mensagem tem de sobreviver ao fecho do aviso geral.
       if (request === latestRequest[slot]) {
-        setChartError(slot, "Não foi possível carregar os dados deste gráfico. Recarrega a página para tentar outra vez.");
+        setChartError(slot, "Não foi possível carregar os dados deste gráfico. Recarregue a página para tentar outra vez.");
         // Sem o gráfico anterior à vista, com um título ou coordenadas que já não são dele.
         if (chartInstances[slot]) chartInstances[slot].destroy();
         chartInstances[slot] = null;

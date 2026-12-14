@@ -148,7 +148,7 @@
       caption.getContainer().textContent = `${window.APP.SCENARIO_LABELS[scenario]}, ${window.APP.PERIOD_LABELS[period]}`;
     } catch (err) {
       console.error(err);
-      if (request === latestRequest) window.APP.showError("Não foi possível carregar o mapa de comparação. Recarrega a página para tentar outra vez.");
+      if (request === latestRequest) window.APP.showError("Não foi possível carregar o mapa de comparação. Recarregue a página para tentar outra vez.");
     }
   }
 

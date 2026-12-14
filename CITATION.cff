@@ -18,7 +18,7 @@ abstract: >-
   5 °C e de 18 °C, e dias sem geada. Período histórico 1961–1990 e cenários
   SSP2-4.5 e SSP5-8.5 para 2011–2040, 2041–2070 e 2071–2100. Parte do
   ClimateEU v5 (média de 8 modelos CMIP6, grelha de 1 km). Indicadores
-  verificados com o xclim 1.0.1. A licença CC BY 4.0 cobre só os dados
+  comparados com o xclim 1.0.1. A licença CC BY 4.0 cobre só os dados
   derivados; o código e a metodologia têm todos os direitos reservados (ver
   LICENSE.md).
 keywords:

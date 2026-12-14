@@ -49,7 +49,7 @@
   let cellsReadyCallbacks = [];
   let cellMarker = null;
   let cellsLoadFailed = false;
-  const CELLS_UNAVAILABLE_MESSAGE = "Não foi possível carregar os pontos do mapa. Recarrega a página para os poderes consultar.";
+  const CELLS_UNAVAILABLE_MESSAGE = "Não foi possível carregar os pontos do mapa. Recarregue a página para os poder consultar.";
   let regionClip = null;
   let focusedRings = null;
   let cameraBounds = null;
@@ -139,7 +139,7 @@
       })
       .catch((err) => {
         console.error("Falha a carregar nuts2_display.geojson:", err);
-        window.APP.showError("Não foi possível carregar os limites das regiões. Recarrega a página para tentar outra vez.");
+        window.APP.showError("Não foi possível carregar os limites das regiões. Recarregue a página para tentar outra vez.");
       });
 
     cellCard = new CellCard().addTo(map);

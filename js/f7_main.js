@@ -100,7 +100,7 @@
       if (!catalog.color_scales) throw new Error("catalog: sem color_scales");
     } catch (err) {
       console.error(err);
-      window.APP.showError("Não foi possível carregar os dados da aplicação. Verifica a ligação e recarrega a página.");
+      window.APP.showError("Não foi possível carregar os dados da aplicação. Verifique a ligação e recarregue a página.");
       return;
     }
     window.APP.COLOR_SCALES = catalog.color_scales;

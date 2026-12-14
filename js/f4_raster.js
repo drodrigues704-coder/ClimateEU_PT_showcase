@@ -98,7 +98,7 @@
       renderLegend(indicator, scenario, period);
     } catch (err) {
       if (request === latestRequest && window.APP.showError) {
-        window.APP.showError("Não foi possível carregar o mapa deste indicador. Recarrega a página para tentar outra vez.");
+        window.APP.showError("Não foi possível carregar o mapa deste indicador. Recarregue a página para tentar outra vez.");
       }
       console.error(err);
     } finally {
